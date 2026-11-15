@@ -15,3 +15,9 @@ gitleaks = "8.30.1"
 typos = "1.50.3"
 # Browser automation for agents; the `agent-browser` skill drives it and says how to set it up.
 "npm:agent-browser" = "0.38.2"
+
+[env]
+# Astro 7 moves `astro dev` to the background when it detects an agent. A wrapper such as portless then sees
+# the command end, and drops the server's route. Any value turns that detection off. It has no effect when a
+# person runs `astro dev`.
+ASTRO_DEV_BACKGROUND = "1"
